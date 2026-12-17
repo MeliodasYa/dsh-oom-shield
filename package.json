@@ -1,0 +1,33 @@
+{
+  "name": "dsh-oom-shield",
+  "version": "0.1.0",
+  "description": "Zero-token OOM & memory leak auditor for JS/TS and Python: flags unbounded Map/Set caches, unpaginated ORM findMany()/objects.all(), whole-file RAM buffering in HTTP handlers, unthrottled Promise.all/asyncio.gather, and per-request listener/timer leaks.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": { ".": "./index.mjs", "./client": "./client.js", "./package.json": "./package.json" },
+  "files": ["index.mjs", "client.js", "cordis.patch.yml", "screenshots.json", "server/", "assets/", "README.md", "LICENSE"],
+  "icon": "./assets/icon-180.png",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "oom", "memory-leak", "backpressure", "performance"],
+  "author": "MeliodasYa",
+  "license": "MIT",
+  "homepage": "https://github.com/MeliodasYa/dsh-oom-shield#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/MeliodasYa/dsh-oom-shield.git" },
+  "bugs": { "url": "https://github.com/MeliodasYa/dsh-oom-shield/issues" },
+  "engines": { "node": ">=20.0.0" },
+  "scripts": { "test": "node --test \"tests/**/*.test.mjs\"", "validate": "node scripts/validate.mjs", "check": "npm run validate && npm test" },
+  "publishConfig": { "access": "public" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
